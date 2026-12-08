@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ترک‌سنج بتن</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5fb; --card:#fff; --ink:#131a35; --soft:#626b8a; --line:#e3e7f3;
+  --blue:#3d5afe; --violet:#7b4dff; --crack:#ff3d2e; --tint:#eef1ff;
+  --grad:linear-gradient(120deg,var(--blue),var(--violet));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);line-height:1.9;min-height:100vh;
+  background:radial-gradient(700px 460px at 95% -5%,#cfd6ff,transparent 70%),radial-gradient(600px 420px at 0 18%,#e6d8ff,transparent 70%),var(--bg)}
+.wrap{width:min(880px,100% - 28px);margin:auto}
+header{padding:56px 0 30px;text-align:center;position:relative}
+h1{font-size:clamp(2.2rem,7vw,3.7rem);font-weight:900;line-height:1.4;letter-spacing:-.01em}
+header p{max-width:34em;margin:auto;color:var(--soft)}
+.fracture{display:block;width:min(340px,70%);height:44px;margin:4px auto 10px}
+.fracture path{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s .2s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+main{padding-bottom:56px}
+.sheet{background:#ffffffd9;backdrop-filter:blur(14px);border:1px solid #fff;border-radius:28px;padding:clamp(18px,4vw,36px);
+  box-shadow:0 30px 70px -40px #2a3a8c73,0 2px 8px #2a3a8c0a}
+h2{font-size:1.08rem;font-weight:700;margin-bottom:10px}
+
+.drop{display:grid;place-items:center;text-align:center;min-height:260px;position:relative;overflow:hidden;cursor:pointer;
+  border:1.5px dashed #b9c2ee;border-radius:20px;background:var(--tint);transition:border-color .25s,background .25s,transform .25s}
+.drop:hover,.drop.over{border-color:var(--blue);background:#e6eaff}
+.drop.over{transform:scale(1.01)}
+.drop.has{border-style:solid;background:var(--ink)}
+.drop img{max-width:100%;max-height:440px;display:block;animation:reveal .6s ease}
+@keyframes reveal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.drop svg{width:34px;height:34px;box-sizing:content-box;padding:17px;margin-bottom:12px;border-radius:20px;background:#fff;
+  stroke:var(--blue);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 10px 24px -10px #3d5afe80}
+.drop strong{display:block;font-size:1.05rem;padding:0 12px}
+.drop small{color:var(--soft)}
+.drop:focus-within,button:focus-visible,textarea:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.sr{position:absolute;opacity:0;width:1px;height:1px}
+
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:12px;padding:8px 18px;transition:transform .15s,background .2s,box-shadow .25s}
+button:active{transform:scale(.97)}
+.ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),0 2px 6px #131a350a}
+.ghost:hover{background:var(--tint);color:var(--blue)}
+.field{margin-top:30px}
+textarea{font:inherit;width:100%;min-height:130px;resize:vertical;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px #3d5afe1f}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--soft);font-size:.82rem}
+.chips button{font-weight:500;font-size:.85rem;padding:3px 13px;border-radius:99px}
+.primary{width:100%;margin-top:26px;background:var(--grad);color:#fff;font-size:1.1rem;padding:15px;border-radius:16px;box-shadow:0 16px 30px -14px #4b4dffb3}
+.primary:hover{transform:translateY(-2px);box-shadow:0 22px 36px -14px #4b4dffcc}
+.primary:disabled{cursor:wait;opacity:.7}
+.error{color:#c4231a;font-weight:700;text-align:center}
+.error:not(:empty){margin-top:8px}
+
+#result{margin-top:24px;scroll-margin-top:16px}
+#result.show{animation:rise .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.demo{background:var(--tint);color:#2c3fc4;border-radius:12px;padding:6px 14px;font-size:.87rem;font-weight:500;margin-bottom:18px}
+.viewer{direction:ltr;position:relative;margin:auto;width:fit-content;max-width:100%;overflow:hidden;border-radius:20px;background:var(--ink);user-select:none}
+.viewer canvas{display:block;max-width:100%;max-height:70vh;width:auto;height:auto}
+.viewer #over{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 0 var(--cut,50%))}
+.line{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.line::after{content:"⇆";position:absolute;top:50%;left:50%;translate:-50% -50%;width:38px;height:38px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-weight:900;box-shadow:0 6px 18px #0005}
+#cut{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.viewer:focus-within{outline:3px solid var(--blue)}
+.hint{text-align:center;color:var(--soft);font-size:.82rem}
+.viewer+.hint+.row{justify-content:space-between}
+input[type=range]{accent-color:var(--blue);vertical-align:middle}
+.severity{margin:28px 0 10px}
+.scale{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-size:.84rem;color:var(--soft)}
+.scale span::before{content:"";display:block;height:9px;border-radius:9px;background:var(--line);transition:background .5s}
+.scale span.on{font-weight:900;color:var(--ink)}
+.scale span.on::before{background:var(--c)}
+.report{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.report>div{background:var(--tint);border-radius:20px;padding:18px}
+.report ul,.report ol{list-style:none}
+.report li{background:#fff;border-radius:12px;padding:10px 14px;margin-top:8px;animation:rise .45s both;animation-delay:calc(var(--i)*.08s)}
+#causes li{border-inline-start:4px solid var(--crack)}
+#tips{counter-reset:t}
+#tips li{counter-increment:t;display:flex;gap:10px}
+#tips li::before{content:counter(t,persian);flex:none;width:28px;height:28px;border-radius:9px;background:var(--grad);color:#fff;font-weight:700;display:grid;place-items:center;line-height:1}
+.note{margin-top:20px;font-size:.84rem;color:var(--soft)}
+@media(max-width:640px){.report{grid-template-columns:1fr}header{padding-top:32px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}.fracture path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>ترک‌سنج بتن</h1>
+    <svg class="fracture" viewBox="0 0 340 44" aria-hidden="true"><path pathLength="1" d="M4 30 L48 24 66 32 104 16 136 24 158 12 196 28 224 20 250 30 290 14 336 18"/></svg>
+    <p>از ترک عکس بگیرید و شرایط سازه را بنویسید تا محل ترک، علت‌های محتمل و راه‌های ترمیم را ببینید.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <form class="sheet" id="form" novalidate>
+    <h2>عکس ترک</h2>
+    <label class="drop" id="drop">
+      <input class="sr" type="file" id="file" accept="image/*">
+      <div id="empty">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 14V4h10M34 4h10v10M44 34v10H34M14 44H4V34"/><path d="M14 33l8-8-2-4 9-4 5-6"/></svg>
+        <strong>عکس را اینجا رها کنید یا انتخاب کنید</strong>
+        <small>از روبه‌رو، واضح و با نور کافی</small>
+      </div>
+      <img id="preview" alt="پیش‌نمایش عکس انتخاب‌شده" hidden>
+      
+    </label>
+    <div class="row">
+      <button type="button" class="ghost" id="camBtn">گرفتن عکس با دوربین</button>
+      <button type="button" class="ghost" id="clear" hidden>حذف عکس</button>
+      <input type="file" id="camera" accept="image/*" capture="environment" hidden>
+    </div>
+
+    <div class="field">
+      <h2><label for="desc">درباره‌ی سازه</label></h2>
+      <textarea id="desc" maxlength="1000" placeholder="مثلاً: ستون پارکینگ، حدود ۱۵ سال ساخت. ترک عمودی است و در چند ماه اخیر بازتر شده. نزدیک آن نشت آب داریم."></textarea>
+      <div class="meta"><span>نوع عضو، سن سازه، رطوبت، تغییرات ترک</span><span id="count">۰ از ۱۰۰۰</span></div>
+      <div class="row chips" id="chips">
+        <button type="button" class="ghost">ترک در حال باز شدن است</button>
+        <button type="button" class="ghost">نشت آب دارد</button>
+        <button type="button" class="ghost">زنگ‌زدگی دیده می‌شود</button>
+        <button type="button" class="ghost">بعد از زلزله ایجاد شده</button>
+      </div>
+    </div>
+
+    <button type="button" class="primary" id="submit">تحلیل ترک</button>
+    <p class="error" id="error" role="alert"></p>
+  </form>
+
+  <section class="sheet" id="result" aria-live="polite" hidden>
+    <p class="demo" id="demo" hidden>خروجی نمونه است و به عکس یا توضیحات شما مربوط نیست.</p>
+    <h2>محل ترک</h2>
+    <div class="viewer" id="viewer">
+      <canvas id="base"></canvas>
+      <canvas id="over"></canvas>
+      <div class="line"></div>
+      <input type="range" id="cut" min="0" max="100" value="50" aria-label="مقایسه‌ی عکس اصلی و ماسک">
+    </div>
+    <p class="hint">برای مقایسه با عکس اصلی، روی تصویر بکشید</p>
+    <div class="row">
+      <label>شدت رنگ ماسک <input type="range" id="alpha" min="20" max="100" value="85"></label>
+      <button type="button" class="ghost" id="download">دانلود تصویر ماسک‌دار</button>
+    </div>
+
+    <div class="severity" id="sevBox">
+      <h2 id="sevTitle">شدت ترک</h2>
+      <div class="scale"><span style="--c:#2f8f5b">کم</span><span style="--c:#e39b00">متوسط</span><span style="--c:#ff3d2e">زیاد</span></div>
+    </div>
+    <p id="summary"></p>
+
+    <div class="report">
+      <div><h2>علت‌های محتمل</h2><ul id="causes"></ul></div>
+      <div><h2>پیشنهادهای بهبود</h2><ol id="tips"></ol></div>
+    </div>
+    <p class="note">این نتیجه جایگزین بازدید مهندس سازه نیست. اگر ترک سریع باز می‌شود، سازه تغییر شکل داده یا بتن ریزش دارد، از آن فاصله بگیرید و فوراً از متخصص کمک بخواهید.</p>
+  </section>
+</main>
+
+<script>
+/* ===== اتصال به مدل =====
+   آدرس سرور خود را بنویسید. تا وقتی خالی است، حالت نمایشی اجرا می‌شود.
+   ورودی:  POST (multipart/form-data) با فیلدهای image و description
+   خروجی (JSON):
+   {
+     "mask": "data:image/png;base64,...",   // سفید = ترک، سیاه = پس‌زمینه
+     "severity": "low" | "medium" | "high",
+     "summary": "متن",
+     "causes": ["علت ۱", "علت ۲"],
+     "suggestions": ["پیشنهاد ۱", "پیشنهاد ۲"]
+   }
+*/
+const API_URL = "";
+
+const $ = id => document.getElementById(id);
+const fa = n => n.toLocaleString("fa-IR", {useGrouping:false});
+let file = null, url = null, maskLayer = null;
+
+function setFile(f){
+  if(!f) return;
+  if(!f.type.startsWith("image/")) return showError("این فایل عکس نیست. یک فایل تصویری انتخاب کنید.");
+  reset();
+  file = f; url = URL.createObjectURL(f);
+  $("preview").src = url;
+  $("preview").hidden = false; $("empty").hidden = true; $("clear").hidden = false;
+  $("drop").classList.add("has");
+}
+function reset(){
+  if(url) URL.revokeObjectURL(url);
+  file = url = null;
+  $("file").value = $("camera").value = "";
+  $("preview").hidden = true; $("empty").hidden = false; $("clear").hidden = true;
+  $("drop").classList.remove("has");
+  $("result").hidden = true;
+  showError("");
+}
+const showError = m => $("error").textContent = m;
+
+$("file").onchange = $("camera").onchange = e => setFile(e.target.files[0]);
+$("camBtn").onclick = () => $("camera").click();
+$("clear").onclick = reset;
+["dragenter","dragover"].forEach(t => $("drop").addEventListener(t, e => {e.preventDefault(); $("drop").classList.add("over")}));
+["dragleave","drop"].forEach(t => $("drop").addEventListener(t, e => {e.preventDefault(); $("drop").classList.remove("over")}));
+$("drop").addEventListener("drop", e => { if(!$("submit").disabled) setFile(e.dataTransfer.files[0]) });
+
+const updateCount = () => $("count").textContent = `${fa($("desc").value.length)} از ${fa(1000)}`;
+$("desc").oninput = updateCount;
+$("chips").onclick = e => {
+  if(e.target.tagName !== "BUTTON") return;
+  const t = e.target.textContent, d = $("desc");
+  if(!d.value.includes(t)) d.value = (d.value.trim() ? d.value.trim() + "، " : "") + t;
+  d.value = d.value.slice(0,1000);
+  updateCount();
+};
+
+function setBusy(on){
+  $("submit").disabled = on;
+  $("submit").textContent = on ? "در حال تحلیل…" : "تحلیل ترک";
+  ["file","camera","camBtn","clear"].forEach(id => $(id).disabled = on);
+}
+
+const loadImage = src => new Promise((ok, no) => {
+  const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src;
+});
+
+$("submit").onclick = async e => {
+  e.preventDefault();
+  showError("");
+  /* حالت نمایشی: خروجی پیش‌فرض فوراً نشان داده می‌شود */
+  if(!API_URL) return render(...sampleResult());
+  if(!file) return showError("اول یک عکس از ترک انتخاب کنید.");
+  if(!$("desc").value.trim()) return showError("چند خط درباره‌ی سازه بنویسید.");
+  setBusy(true); $("result").hidden = true;
+  try{
+    const photo = await loadImage(url);
+    const data = await callModel();
+    render(photo, data, await loadImage(data.mask));
+  }catch(err){
+    console.error(err);
+    showError("تحلیل انجام نشد. عکس و اتصال خود را بررسی کنید و دوباره امتحان کنید.");
+  }finally{ setBusy(false) }
+};
+
+async function callModel(){
+  const body = new FormData();
+  body.append("image", file);
+  body.append("description", $("desc").value.trim());
+  const res = await fetch(API_URL, {method:"POST", body});
+  if(!res.ok) throw new Error(res.status);
+  return res.json();
+}
+
+/* عکس بتن و ماسک نمونه همین‌جا رسم می‌شوند */
+function sampleResult(){
+  const W = 1000, H = 700;
+  const make = () => Object.assign(document.createElement("canvas"), {width:W, height:H});
+  const photo = make(), mask = make(), p = photo.getContext("2d"), m = mask.getContext("2d");
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+  const g = p.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,"#bdbbb4"); g.addColorStop(1,"#94928c");
+  p.fillStyle = g; p.fillRect(0,0,W,H);
+  for(let i=0;i<16000;i++){
+    p.fillStyle = rnd() > .5 ? "#ffffff1c" : "#2220201f";
+    p.beginPath(); p.arc(rnd()*W, rnd()*H, rnd()*2.4, 0, 7); p.fill();
+  }
+
+  const jag = pts => pts.slice(1).reduce((out,[x,y],i) => {
+    const [a,b] = pts[i];
+    for(let k=1;k<=8;k++) out.push([a+(x-a)*k/8 + (k<8 ? rnd()*18-9 : 0), b+(y-b)*k/8 + (k<8 ? rnd()*18-9 : 0)]);
+    return out;
+  }, [pts[0]]);
+  const stroke = (c, pts, color, width) => {
+    c.strokeStyle = color; c.lineCap = c.lineJoin = "round";
+    pts.slice(1).forEach(([x,y],i) => {
+      c.lineWidth = width * (.45 + .55*Math.sin(Math.PI*(i+1)/pts.length));
+      c.beginPath(); c.moveTo(...pts[i]); c.lineTo(x,y); c.stroke();
+    });
+  };
+  m.fillStyle = "#000"; m.fillRect(0,0,W,H);
+  [[[[300,0],[390,150],[450,260],[540,380],[560,500],[650,700]],11],
+   [[[450,260],[590,230],[690,150],[790,135]],6]].forEach(([line,w]) => {
+    const pts = jag(line);
+    stroke(p, pts, "#3a3733", w);
+    stroke(m, pts, "#fff", w+3);
+  });
+
+  return [photo, {
+    demo:true, severity:"medium",
+    summary:"ترک مورب با یک انشعاب فرعی دیده می‌شود. پیش از ترمیم باید مشخص شود ترک فعال است یا تثبیت شده.",
+    causes:["جمع‌شدگی بتن به‌دلیل عمل‌آوری ناکافی","نشست نامتقارن تکیه‌گاه","خوردگی میلگرد بر اثر نفوذ رطوبت"],
+    suggestions:["عرض ترک را اندازه بگیرید و چند هفته تغییر آن را ثبت کنید","منبع رطوبت را پیدا و برطرف کنید","اگر ترک تثبیت شده، تزریق رزین اپوکسی را با نظر مهندس بررسی کنید"]
+  }, mask];
+}
+
+/* ماسک سیاه‌وسفید را به لایه‌ی قرمز شفاف تبدیل می‌کند */
+function colorize(source, w, h){
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  const x = c.getContext("2d", {willReadFrequently:true});
+  x.drawImage(source, 0, 0, w, h);
+  const img = x.getImageData(0,0,w,h), p = img.data;
+  for(let i=0;i<p.length;i+=4){
+    const a = .299*p[i] + .587*p[i+1] + .114*p[i+2];
+    p[i]=255; p[i+1]=61; p[i+2]=46; p[i+3]=a;
+  }
+  x.putImageData(img,0,0);
+  return c;
+}
+
+function render(photo, data, mask){
+  const pw = photo.naturalWidth || photo.width, ph = photo.naturalHeight || photo.height;
+  const k = Math.min(1, 1400 / Math.max(pw, ph));
+  const w = Math.max(1, Math.round(pw*k)), h = Math.max(1, Math.round(ph*k));
+  maskLayer = colorize(mask, w, h);
+  for(const c of [$("base"), $("over")]){ c.width = w; c.height = h; }
+  $("base").getContext("2d").drawImage(photo,0,0,w,h);
+  paint();
+
+  $("demo").hidden = !data.demo;
+  $("summary").textContent = data.summary || "";
+  const level = ["low","medium","high"].indexOf(data.severity);
+  $("sevBox").hidden = level < 0;
+  document.querySelectorAll(".scale span").forEach((s,i) => s.classList.toggle("on", i === level));
+  $("sevTitle").textContent = "شدت ترک: " + (["کم","متوسط","زیاد"][level] || "");
+  fill($("causes"), data.causes);
+  fill($("tips"), data.suggestions);
+
+  const r = $("result");
+  r.hidden = false; r.classList.remove("show"); void r.offsetWidth; r.classList.add("show");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  r.scrollIntoView({behavior: calm ? "auto" : "smooth"});
+  sweep(calm);
+}
+
+function fill(list, items = []){
+  list.replaceChildren(...items.map((t,i) => {
+    const li = document.createElement("li");
+    li.textContent = t; li.style.setProperty("--i", i);
+    return li;
+  }));
+}
+
+function paint(){
+  const o = $("over"), x = o.getContext("2d");
+  x.clearRect(0,0,o.width,o.height);
+  x.drawImage($("base"),0,0);
+  x.globalAlpha = $("alpha").value/100;
+  x.drawImage(maskLayer,0,0);
+  x.globalAlpha = 1;
+}
+$("alpha").oninput = paint;
+
+let frame;
+const setCut = v => { $("viewer").style.setProperty("--cut", v + "%"); $("cut").value = v; };
+$("cut").oninput = e => { cancelAnimationFrame(frame); setCut(e.target.value); };
+/* خط مقایسه یک بار روی عکس حرکت می‌کند تا ماسک را نشان دهد */
+function sweep(calm){
+  cancelAnimationFrame(frame);
+  if(calm) return setCut(50);
+  setCut(100);
+  const start = performance.now() + 500;
+  (function step(now){
+    const t = Math.min(1, Math.max(0, (now-start)/1400));
+    setCut(100 - 70*(1 - Math.pow(1-t,3)));
+    if(t < 1) frame = requestAnimationFrame(step);
+  })(performance.now());
+}
+
+$("download").onclick = () => $("over").toBlob(b => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(b); a.download = "crack-mask.png"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+</script>
+</body>
+</html>
